@@ -93,7 +93,7 @@ The API test suite runs with Node's built-in test runner and uses `node:assert/s
 ## Deployment
 
 - **API:** Render service `medyspace-desk-api` (`render.yaml`), health check `/v1/health`, canonical host `api.medyspace.co.ke`. Set `DATABASE_URL` to the dedicated Desk database and provide the secrets marked `sync: false` in `render.yaml`.
-- **PWA:** Cloudflare Pages project `medyspace-desk`, production domain `desk.medyspace.co.ke`, built with `VITE_API_URL=https://api.medyspace.co.ke`:
+- **PWA:** Cloudflare Pages project `medyspace-desk`, production domain `desk.medyspace.co.ke`, built with `VITE_API_URL=https://api.medyspace.co.ke`. Deployment uses direct upload from this repository (the Pages project is not linked to the old Velari repo):
   ```powershell
   $env:VITE_API_URL="https://api.medyspace.co.ke"
   pnpm --filter @app/desk build
