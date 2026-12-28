@@ -2,7 +2,7 @@
 
 **Growth OS for local businesses** — one Business Truth feeding a Growth Score, next best actions, presence, visibility, attribution, a unified inbox, bookings, concepts, media and social publishing.
 
-This is the standalone **MEDYSPACE Desk** repository. It is separate from the Velari platform repo and owns its own:
+This is the standalone **MEDYSPACE Desk** repository. It is separate from the Velari platform repository (`Medymhd/VELARI`) and owns its own:
 
 - PWA frontend (`apps/desk`)
 - API service (`apps/medydesk-api`)
