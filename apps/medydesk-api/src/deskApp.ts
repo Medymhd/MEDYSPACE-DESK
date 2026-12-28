@@ -28,6 +28,7 @@ import { localRoutes } from "./routes/local.js";
 import { crmRoutes } from "./routes/crm.js";
 import { mediaRoutes } from "./routes/media.js";
 import { growthRoutes } from "./routes/growth.js";
+import { telegramRoutes } from "./routes/telegram.js";
 import { resendSender } from "./integrations/resend.js";
 import { logger } from "@app/observability";
 
@@ -159,6 +160,7 @@ export async function buildDeskApp() {
   crmRoutes(app, prisma);
   mediaRoutes(app, prisma);
   growthRoutes(app, prisma);
+  telegramRoutes(app, prisma);
   const email = env.resendApiKey
     ? resendSender(env.resendApiKey, env.emailFrom, env.emailReplyTo)
     : undefined;
