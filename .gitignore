@@ -22,6 +22,10 @@ target/
 coverage/
 *.log
 tools/recon/out/
+tools/prospect/candidates.json
+tools/prospect/desk-import-*.json
+tools/prospect/outreach-*.md
+tools/prospect/screen-*.json
 __pycache__/
 *.pyc
 
