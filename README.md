@@ -36,6 +36,7 @@ tools/
   prospect/             Lead screening/import helpers
   concepts/             Concept Studio benchmark
   models/               Model Intelligence weight crawl
+  benchmark/            Model Intelligence benchmark lab and daily runner
   telegram/             Telegram bot setup notes
 ```
 
