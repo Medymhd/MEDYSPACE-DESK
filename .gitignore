@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+target/
+*.tsbuildinfo
+.turbo/
+
+# Wrangler / Cloudflare local state
+.wrangler/
+
+# Secrets & local config
+.env
+.env.local
+.env.*.local
+.env.recon
+*.local
+
+# Local artifacts & logs
+.data/
+coverage/
+*.log
+tools/recon/out/
+__pycache__/
+*.pyc
+
+# OS noise
+Thumbs.db
+.DS_Store

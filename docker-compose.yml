@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: medyspace-desk-postgres
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: medydesk
+    ports:
+      - "5433:5432"
+    volumes:
+      - medydesk_pgdata:/var/lib/postgresql/data
+
+volumes:
+  medydesk_pgdata:

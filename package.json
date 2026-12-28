@@ -1,0 +1,25 @@
+{
+  "name": "medyspace-desk",
+  "private": true,
+  "version": "0.1.0",
+  "description": "MEDYSPACE Desk — Growth OS for local businesses: Business Truth, presence, visibility, attribution, bookings and a unified inbox.",
+  "packageManager": "pnpm@10.17.1",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "dev:api": "pnpm --filter @app/medydesk-api dev",
+    "dev:desk": "pnpm --filter @app/desk dev",
+    "start:api": "pnpm --filter @app/medydesk-api start",
+    "db:generate": "pnpm --filter @app/medydesk-api db:generate",
+    "db:migrate": "pnpm --filter @app/medydesk-api db:migrate",
+    "db:push": "pnpm --filter @app/medydesk-api db:push"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.3"
+  }
+}

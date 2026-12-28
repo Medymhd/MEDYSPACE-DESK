@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  desk:
+    name: Desk (build + test)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: medydesk
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://app:app@localhost:5432/medydesk
+      JWT_SECRET: ci-only-secret-ci-only-secret-123456
+      SECRET_MASTER_KEY: 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      RELAY_HMAC_SECRET: ci-only-relay-secret-ci-only-secret
+      SHARP_IGNORE_GLOBAL_LIBVIPS: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Generate Prisma client (Desk schema)
+        run: pnpm --filter @app/medydesk-api db:generate
+      - name: Apply Desk database migrations
+        run: pnpm --filter @app/medydesk-api db:migrate
+      - run: pnpm build
+      - run: pnpm test
+      - name: Recon worker tests
+        run: node --test tools/recon/recon-worker.test.mjs
