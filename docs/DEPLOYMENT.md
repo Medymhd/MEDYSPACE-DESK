@@ -31,7 +31,7 @@ pnpm --filter @app/desk build
 pnpm exec wrangler pages deploy apps/desk/dist --project-name medyspace-desk --branch main
 ```
 
-The Pages project is deployed by direct upload from this repository. The old GitHub link to the `MEDYSPACE` repo was disconnected; reconnect it to `Medymhd/MEDYSPACE-DESK` in Cloudflare Pages settings if you want automatic Git builds, with root directory `apps/desk`, build command `cd ../.. && corepack enable && corepack prepare pnpm@10.17.1 --activate && pnpm install --frozen-lockfile && pnpm --filter @app/desk... build` (or root directory left blank and `pnpm install --frozen-lockfile && pnpm --filter @app/desk... build`), output directory `apps/desk/dist`, and `VITE_API_URL=https://api.medyspace.co.ke`.
+The Pages project is deployed by direct upload from this repository. You can also connect `Medymhd/MEDYSPACE-DESK` in Cloudflare Pages settings for automatic Git builds, with root directory left blank, build command `corepack enable && corepack prepare pnpm@10.17.1 --activate && pnpm install --frozen-lockfile && pnpm --filter @app/desk... build`, output directory `apps/desk/dist`, and `VITE_API_URL=https://api.medyspace.co.ke`.
 
 Manual/direct-upload deploy:
 

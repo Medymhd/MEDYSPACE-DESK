@@ -1,6 +1,6 @@
 # Moving Desk data to its own database
 
-MEDYSPACE Desk now has its own Prisma schema and migration history. The schema keeps the existing table names so a shared-database workspace can be copied across without changing IDs, tokens, or public URLs.
+MEDYSPACE Desk has its own Prisma schema and migration history. The schema keeps the existing table names so existing Desk data can be copied across without changing IDs, tokens, or public URLs.
 
 ## What moves
 
@@ -20,14 +20,14 @@ All newer feature state (Business Truth, growth events/history, visibility, Fron
 
 Do this in a maintenance window with writes paused. Verify against a fresh database first.
 
-1. **Create a dedicated Desk database** (separate Neon project or separate database on a dedicated server; never Velari's database).
+1. **Create a dedicated Desk database** (a dedicated Neon project or a separate database on a dedicated server).
    - Set `DATABASE_URL` to that database in `.env` and in the Render service `medyspace-desk-api`.
 2. **Apply the Desk schema migrations** from this repo:
    ```powershell
    pnpm install
    pnpm db:migrate
    ```
-3. **Copy data from the old shared database** (source = old `DATABASE_URL`, target = new Desk `DATABASE_URL`). Copy only the tables listed above, using `pg_dump --data-only` / `psql` or a data migration script. Preserve IDs and `workspace_members` so existing users keep access.
+3. **Copy data from the legacy database** (source = old `DATABASE_URL`, target = new Desk `DATABASE_URL`). Copy only the tables listed above, using `pg_dump --data-only` / `psql` or a data migration script. Preserve IDs and `workspace_members` so existing users keep access.
 4. **Start the API** and verify:
    - `GET /v1/health` returns `{ "ok": true, "service": "desk-api" }`
    - `/v1/health/ready` reports database ok
@@ -36,7 +36,7 @@ Do this in a maintenance window with writes paused. Verify against a fresh datab
 5. **Rotate Desk secrets** if you want session/secret isolation from the old platform:
    - `JWT_SECRET` (forces re-login)
    - `SECRET_MASTER_KEY` only **after** re-sealing provider connections, since existing encrypted tokens depend on it. Keep the same master key if you are moving tokens as-is.
-6. **Keep the old shared database read-only** until you have confirmed Desk data and backups, then Velari can drop its copied Desk tables separately.
+6. **Keep the legacy database read-only** until you have confirmed Desk data and backups, then retire the copied Desk tables separately.
 
 The local development database `medydesk` can be created with:
 

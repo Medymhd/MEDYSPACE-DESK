@@ -2,7 +2,7 @@
 
 **Growth OS for local businesses** — one Business Truth feeding a Growth Score, next best actions, presence, visibility, attribution, a unified inbox, bookings, concepts, media and social publishing.
 
-This is the standalone **MEDYSPACE Desk** repository. It is separate from the Velari platform repository (`Medymhd/VELARI`) and owns its own:
+This is the **MEDYSPACE Desk** repository. It owns its own:
 
 - PWA frontend (`apps/desk`)
 - API service (`apps/medydesk-api`)
@@ -79,7 +79,7 @@ pnpm db:migrate     # prisma migrate deploy (apply migrations)
 pnpm db:push        # fast local sync without a migration
 ```
 
-Use a dedicated database for Desk — do **not** point `DATABASE_URL` at Velari's database. See [docs/DATABASE_MIGRATION.md](docs/DATABASE_MIGRATION.md) for moving an existing shared-database Desk workspace across.
+Use a dedicated database for Desk. See [docs/DATABASE_MIGRATION.md](docs/DATABASE_MIGRATION.md) for moving existing Desk data into this database.
 
 ## Tests
 
@@ -94,7 +94,7 @@ The API test suite runs with Node's built-in test runner and uses `node:assert/s
 ## Deployment
 
 - **API:** Render service `medyspace-desk-api` (`render.yaml`), health check `/v1/health`, canonical host `api.medyspace.co.ke`. Set `DATABASE_URL` to the dedicated Desk database and provide the secrets marked `sync: false` in `render.yaml`.
-- **PWA:** Cloudflare Pages project `medyspace-desk`, production domain `desk.medyspace.co.ke`, built with `VITE_API_URL=https://api.medyspace.co.ke`. Deployment uses direct upload from this repository (the Pages project is not linked to the old Velari repo):
+- **PWA:** Cloudflare Pages project `medyspace-desk`, production domain `desk.medyspace.co.ke`, built with `VITE_API_URL=https://api.medyspace.co.ke`. Deployment uses direct upload from this repository:
   ```powershell
   $env:VITE_API_URL="https://api.medyspace.co.ke"
   pnpm --filter @app/desk build

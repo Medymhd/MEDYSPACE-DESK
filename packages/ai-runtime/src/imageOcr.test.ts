@@ -29,8 +29,8 @@ test("optimizeImage never upscales and rejects garbage", async () => {
 });
 
 test("imageHash is stable and input-sensitive", () => {
-  assert.equal(imageHash("velari"), imageHash("velari"));
-  assert.notEqual(imageHash("velari"), imageHash("velari2"));
+  assert.equal(imageHash("medydesk"), imageHash("medydesk"));
+  assert.notEqual(imageHash("medydesk"), imageHash("medydesk2"));
 });
 
 test("ocrImage maps worker output to text + normalized confidence", async () => {

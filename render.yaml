@@ -33,7 +33,7 @@ services:
         value: https://desk.medyspace.co.ke,https://medyspace.co.ke,https://www.medyspace.co.ke
       - key: DESK_ALLOWED_EMAILS
         value: medyspaces@gmail.com,hemedymhd@gmail.com
-      # Point this at the dedicated Desk database (not Velari's).
+      # Dedicated Desk database.
       - key: DATABASE_URL
         sync: false
       - key: JWT_SECRET
